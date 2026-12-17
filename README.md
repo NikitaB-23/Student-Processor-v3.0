@@ -14,3 +14,27 @@
 3. Programa bus įdiegta į:
    ```text
    C:\Program Files\VU\Nikita-Bolzan
+
+## Programos naudojimasis
+
+Paleiskite programą:
+- iš darbalaukio nuorodos, arba
+- per Start meniu: `VU\Nikita-Bolzan` → `Studentu apdorojimo programa`.
+
+Programa turi tą pačią veikimo logiką kaip v1.5 versija (studentų įvedimas, generavimas, failų apdorojimas, spartos tyrimai, Rule of Three demonstracija, abstrakčios klasės demonstracija).
+
+## Naudojimosi ypatumai
+
+- Programa įdiegiama į `C:\Program Files\VU\Nikita-Bolzan` aplanką.
+- Diegimas vykdomas su administratoriaus teisėmis (`PrivilegesRequired=admin`).
+- Darbalaukyje sukuriama nuoroda `Studentu apdorojimo programa`.
+- Start meniu sukuriamas aplankas `VU\Nikita-Bolzan`, kuriame yra nuoroda `Studentu apdorojimo programa`.
+- Nuorodos paleidžia programą su administratoriaus teisėmis.
+- Po įdiegimo programa paleidžiama automatiškai (pasirinktinai).
+
+## Sukompiliavimas iš naujo (jei reikia)
+
+Jei norite iš naujo sugeneruoti `setup.exe` iš `installer.iss`:
+
+```cmd
+"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
