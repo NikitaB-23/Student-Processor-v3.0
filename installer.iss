@@ -17,4 +17,4 @@ Name: "{group}\Studentu apdorojimo programa"; Filename: "{app}\programa.exe"
 Name: "{autodesktop}\Studentu apdorojimo programa"; Filename: "{app}\programa.exe"
 
 [Run]
-Filename: "{app}\programa.exe"; Description: "Paleisti programa"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\programa.exe"; Description: "Paleisti programa"; Flags: nowait postinstall skipifsilent runasadmin
