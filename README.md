@@ -1,40 +1,63 @@
-# Studentų apdorojimo programa (v3.0)
+# Studentų pažymių skaičiavimo programa (v3.0)
 
-## Aprašymas
-Šis projektas – tai Windows diegimo paketas, sukurtas naudojant **Inno Setup** pagal ankstesnę programos versiją (v1.5). Diegimo failas automatiškai įdiegia programą į nurodytą aplanką, sukuria nuorodas darbalaukyje ir Start meniu, bei paleidžia programą su administratoriaus teisėmis.
+Programa skirta studentų namų darbų ir egzamino pažymiams apdoroti, galutiniam balui (pagal vidurkį ir medianą) skaičiuoti bei skirstymui į grupes. Ši versija parengta platinimui – su programos diegimo failu `setup.exe` (programos pagrindas – v1.5 versija).
 
-## Diegimo failai
-- `installer_output/setup.exe` – paruoštas Windows diegiklis.
-- `installer.iss` – Inno Setup scenarijus, pagal kurį sugeneruotas `setup.exe`.
-- `README.md` – ši naudojimosi instrukcija.
+Ankstesnių versijų istorija ir efektyvumo tyrimai pateikti pagrindinėje repozitorijoje:  
+[Student-Processor (v1.5 / v2.0)](https://github.com/NikitaB23/Student-Processor) *(pakeisk į savo repo nuorodą)*
 
-## Programos diegimas
-1. Paleiskite `setup.exe` (iš `installer_output` aplanko).
-2. Vadovaukitės diegimo vedlio nurodymais (spauskite **Next**).
-3. Programa bus įdiegta į:
-   ```text
-   C:\Program Files\VU\Nikita-Bolzan
+## Turinys
 
-## Programos naudojimasis
+- [Diegimas](#diegimas)
+- [Naudojimasis](#naudojimasis)
+- [Išdiegimas](#išdiegimas)
+- [Diegiklio paruošimas (Inno Setup)](#diegiklio-paruošimas-inno-setup)
 
-Paleiskite programą:
-- iš darbalaukio nuorodos, arba
-- per Start meniu: `VU\Nikita-Bolzan` → `Studentu apdorojimo programa`.
+## Diegimas
 
-Programa turi tą pačią veikimo logiką kaip v1.5 versija (studentų įvedimas, generavimas, failų apdorojimas, spartos tyrimai, Rule of Three demonstracija, abstrakčios klasės demonstracija).
+1. Atsisiųskite `setup.exe` iš aplanko [`installer`](installer/setup.exe).
+2. Paleiskite `setup.exe` (Windows paprašys administratoriaus teisių).
+3. Programa automatiškai įdiegiama į:
+   `C:\Program Files\VU\Nikita-Bolzan\`
+4. Įdiegimo metu sukuriamos nuorodos:
+   * **Darbalaukyje:** `Studentu apdorojimo programa`
+   * **Start meniu:** `VU -> Nikita-Bolzan -> Studentu apdorojimo programa`
 
-## Naudojimosi ypatumai
+## Naudojimasis
 
-- Programa įdiegiama į `C:\Program Files\VU\Nikita-Bolzan` aplanką.
-- Diegimas vykdomas su administratoriaus teisėmis (`PrivilegesRequired=admin`).
-- Darbalaukyje sukuriama nuoroda `Studentu apdorojimo programa`.
-- Start meniu sukuriamas aplankas `VU\Nikita-Bolzan`, kuriame yra nuoroda `Studentu apdorojimo programa`.
-- Nuorodos paleidžia programą su administratoriaus teisėmis.
-- Po įdiegimo programa paleidžiama automatiškai (pasirinktinai).
+Programą galima paleisti iš darbalaukio nuorodos, Start meniu arba tiesiogiai paleidus `programa.exe`. Kadangi programoje įterptas manifestas (`requireAdministrator`), ji automatiškai prašo administratoriaus teisių.
 
-## Sukompiliavimas iš naujo (jei reikia)
+Paleidus programą atsiveria šis meniu:
 
-Jei norite iš naujo sugeneruoti `setup.exe` iš `installer.iss`:
+| Punktas | Funkcija |
+|:-------:|----------|
+| **1** | Įvesti studentą ranka (Vector) |
+| **2** | Įvesti studentą ranka (List) |
+| **3** | Generuoti studentų sąrašą |
+| **4** | Rodyti rezultatus lentelėje |
+| **5** | Sugeneruoti 5 testinius failus |
+| **6** | Tyrimas su naujai sugeneruotais failais |
+| **7** | Tyrimas su jau turimais failais |
+| **8** | Rule of Three demonstracija |
+| **9** | Abstrakčios klasės demonstracija |
+| **0** | Baigti darbą |
 
-```cmd
-"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
+
+## Išdiegimas
+
+Programą galima pašalinti:
+* Per **Settings -> Apps -> Installed apps** (arba **Control Panel -> Programs and Features**) pasirinkus **Studentu apdorojimo programa** ir paspaudus **Uninstall**.
+
+Išdiegimo metu pašalinami programos failai ir sukurtos nuorodos.
+
+## Diegiklio paruošimas (Inno Setup)
+
+Diegiklis sukurtas naudojant **Inno Setup** ir scenarijų `setup.iss`. Pagrindiniai nustatymai:
+* `DefaultDirName={autopf}\VU\Nikita-Bolzan` – diegiama į `C:\Program Files\VU\Nikita-Bolzan`
+* `DefaultGroupName=VU\Nikita-Bolzan` – Start meniu aplanko struktūra
+* `PrivilegesRequired=admin` – diegimas reikalauja administratoriaus teisių
+* `[Icons]` – sukuriamos nuorodos darbalaukyje ir Start meniu
+* `[Run]` su `runasadmin` – programa paleidžiama su administratoriaus teisėmis po įdiegimo
+
+---
+
+*Projekto autorius: Nikita Bolzan. Programa paruošta diegimui ir naudojimui.*
